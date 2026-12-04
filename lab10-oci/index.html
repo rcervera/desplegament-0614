@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hola des d'Oracle Cloud - Laboratori 10</title>
+  <link rel="stylesheet" href="css/estils.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.png" alt="Logotip" class="logo">
+    <div>
+      <h1>Hola des d'Oracle Cloud</h1>
+      <p>Laboratori 10 · Desplegament d'aplicacions web</p>
+    </div>
+  </header>
+  <main>
+    <section class="targeta">
+      <h2>Qui l'ha desplegat</h2>
+      <!-- Canvia NOM COGNOM pel teu nom abans de construir la imatge -->
+      <p class="nom">NOM COGNOM</p>
+      <p>Aquesta pàgina la serveix un contenidor Nginx des d'un centre de dades d'Oracle.</p>
+    </section>
+    <section class="targeta">
+      <h2>Infraestructura</h2>
+      <!-- Exercici 1: canvia aquest text per descriure la infraestructura del núvol -->
+      <p class="cami">Amfitrió → VirtualBox (Alpine) → Docker → Nginx</p>
+    </section>
+    <section class="targeta">
+      <h2>El camí d'una petició</h2>
+      <ol class="passos">
+        <li><span>Navegador</span> escrius <code>http://IP_PUBLICA</code></li>
+        <li><span>Internet Gateway</span> tradueix la IP pública a la privada <code>10.0.0.x</code></li>
+        <li><span>Security list</span> deixa entrar el port 80</li>
+        <li><span>Màquina Ubuntu</span> Docker redirigeix el port 80 al contenidor</li>
+        <li><span>Contenidor Nginx</span> respon amb aquesta pàgina</li>
+      </ol>
+    </section>
+    <section class="targeta avis">
+      <h2>Abans de marxar</h2>
+      <p>Atura la màquina (<code>Stop</code>) si no la fas servir, i elimina tot el que ja no necessitis.</p>
+    </section>
+  </main>
+  <footer>Servit per Nginx dins d'un contenidor Docker · Oracle Cloud Infrastructure</footer>
+</body>
+</html>

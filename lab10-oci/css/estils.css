@@ -1,0 +1,92 @@
+/* estils.css - Laboratori 10: web publicada des d'Oracle Cloud */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f1ee;
+  color: #222;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #312d2a;            /* gris fosc */
+  border-bottom: 6px solid #c74634; /* vermell Oracle */
+  color: white;
+  padding: 20px 30px;
+}
+
+header h1 { margin: 0; }
+header p { margin: 5px 0 0; opacity: 0.85; }
+
+.logo {
+  width: 64px;
+  height: 64px;
+  background: white;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+main {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.targeta {
+  background: white;
+  border-left: 6px solid #c74634;
+  border-radius: 6px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.targeta h2 { margin-top: 0; color: #312d2a; }
+
+.nom {
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #c74634;
+  margin: 0 0 8px;
+}
+
+.cami {
+  font-family: "Courier New", monospace;
+  font-size: 1.1em;
+  background: #f4f1ee;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.passos { padding-left: 22px; }
+.passos li { margin-bottom: 8px; }
+.passos span {
+  display: inline-block;
+  min-width: 150px;
+  font-weight: bold;
+  color: #312d2a;
+}
+
+.avis { border-left-color: #2e8a5c; }
+.avis h2 { color: #1d4d3a; }
+
+code {
+  background: #eee9e4;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  font-size: 0.9em;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  header { flex-direction: column; text-align: center; }
+  .passos span { display: block; }
+}
