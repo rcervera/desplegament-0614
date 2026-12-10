@@ -55,6 +55,12 @@ mkdir -p ~/backups
 docker exec mariadb sh -c 'exec mariadb-dump -uroot -p"$MARIADB_ROOT_PASSWORD" biblioteca' > ~/backups/biblioteca.sql
 ```
 
+Restaurar-la (per exemple, en un volum nou després de perdre l'original):
+
+```sh
+docker exec -i mariadb sh -c 'exec mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" biblioteca' < ~/backups/biblioteca.sql
+```
+
 ## Part B · phpMyAdmin
 
 Regla de VirtualBox (Xarxa › Adaptador 1 (NAT) › Avançat › Reenviament de ports):
@@ -83,8 +89,8 @@ docker run -d --name mariadb --network xarxa-bd -e MARIADB_ROOT_PASSWORD=secret1
 ## Neteja
 
 ```sh
-docker rm -f phpmyadmin mariadb mariadb-restaurat mariadb-proves
+docker rm -f phpmyadmin mariadb
+docker volume rm dades_mariadb
 docker network rm xarxa-bd
-docker volume rm dades_mariadb dades_restaurades dades_proves
-docker rmi bd-mariadb:1.0 bd-mariadb:1.1 pma-daw:1.0 pma-daw:1.1
+docker rmi bd-mariadb:1.0 pma-daw:1.0
 ```

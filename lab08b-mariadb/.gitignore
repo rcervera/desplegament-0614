@@ -1,5 +1,4 @@
-# Còpies de seguretat (apartat 10 i exercicis)
-*.tar.gz
+# Còpies de seguretat (es desen a ~/backups, però per si de cas)
+*.sql.gz
 backup*.sql
-# L'script de l'exercici 1 l'escriu cada alumne
-mariadb/initdb/03-*.sql
+biblioteca-ex*.sql
