@@ -1,9 +1,11 @@
-# Laboratori 10 · Introducció a Oracle Cloud: xarxa virtual, màquina i contenidor
+# Laboratori 10 · Docker al núvol amb Oracle Cloud (OCI)
+
+Projecte de la **Part 2 (E3)**: una imatge pròpia que es construeix a la VM Alpine, es publica a Docker Hub i la màquina d'Oracle descarrega d'allà.
 
 ```
 lab10-oci/
 ├── Dockerfile        # nginx:alpine + curl i nano, com la versió final del Laboratori 4
-├── .dockerignore
+├── .dockerignore     # el README no entra a la imatge
 ├── index.html        # canvia NOM COGNOM pel teu nom
 ├── css/
 │   └── estils.css
@@ -11,29 +13,51 @@ lab10-oci/
     └── logo.png
 ```
 
-És una alternativa a portar la carpeta `~/mon-nginx` del Laboratori 4 amb `scp` (apartat 8): la clones directament a la màquina d'Oracle.
+Canvia `USUARI` pel teu usuari de Docker Hub a totes les ordres.
 
-## Posar-lo en marxa
-
-Totes les ordres s'executen a la màquina d'Oracle Cloud, després de connectar-t'hi per SSH.
+## 1. Construir i publicar (VM Alpine)
 
 ```sh
-# 1. Descarregar el repositori (si no tens git: sudo apt install -y git)
-git clone https://github.com/rcervera/desplegament-0614.git
-cd desplegament-0614/lab10-oci
+cd ~/desplegament-0614 && git pull      # o: git clone https://github.com/rcervera/desplegament-0614.git
+cd lab10-oci
+nano index.html                         # el teu nom i la targeta «Infraestructura»
 
-# 2. Posar-hi el teu nom
-nano index.html
+docker build -t USUARI/lab10-oci:1.0 .
+docker run -d --rm --name prova -p 8081:80 USUARI/lab10-oci:1.0
+curl -s http://localhost:8081 | grep nom
+docker stop prova
 
-# 3. Imatge i contenidor
-docker build -t mon-nginx:1.2 .
-docker run -d --name web-nginx --restart unless-stopped -p 80:80 mon-nginx:1.2
-
-curl -I http://localhost
+docker login -u USUARI                  # contrasenya: un Personal access token de Docker Hub
+docker push USUARI/lab10-oci:1.0
+docker image inspect --format '{{.Os}}/{{.Architecture}}' USUARI/lab10-oci:1.0   # linux/amd64
 ```
 
-Obre `http://IP_PUBLICA` al navegador. Cal tenir el port 80 obert a la security list (apartat 3.1).
+## 2. Desplegar (màquina d'Oracle Cloud, per SSH)
 
-Funciona igual en una màquina AMD (`VM.Standard.E2.1.Micro`, `E5.Flex`) que en una ARM (`VM.Standard.A1.Flex`): `nginx:alpine` és multiarquitectura.
+```sh
+docker run -d --name app -p 8080:80 --restart unless-stopped USUARI/lab10-oci:1.0
+docker ps
+docker logs app
+```
 
-Neteja: `docker rm -f web-nginx`
+Afegeix a la security list una regla d'entrada TCP per al port **8080** (Source CIDR `0.0.0.0/0`, *Source Port Range* buit) i obre `http://IP_PUBLICA:8080`. No cal cap regla `iptables`: el port publicat per Docker passa per la cadena FORWARD.
+
+A la **Part 3 (E4)**, la mateixa imatge `USUARI/lab10-oci:1.0` es desplega amb Container Instances (port 80, sense `-p`).
+
+## Arquitectura
+
+La imatge construïda a la VM Alpine és `amd64`: funciona a `VM.Standard.E5.Flex`, `E4.Flex` i `E2.1.Micro`. Per a una màquina ARM (`VM.Standard.A1.Flex`) cal una imatge multiarquitectura (ampliació opcional de l'E3):
+
+```sh
+su -c "apk add docker-cli-buildx"
+docker run --privileged --rm tonistiigi/binfmt --install all
+docker buildx create --name multi --use
+docker buildx build --platform linux/amd64,linux/arm64 -t USUARI/lab10-oci:1.0 --push .
+docker buildx imagetools inspect USUARI/lab10-oci:1.0
+```
+
+## Neteja
+
+```sh
+docker rm -f app
+```
